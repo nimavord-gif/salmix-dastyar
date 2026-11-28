@@ -22,6 +22,10 @@ jobs:
             INNER_DIR=$(find /tmp/model-fa-extract -mindepth 1 -maxdepth 1 -type d | head -n 1)
             cp -r "$INNER_DIR"/* app/src/main/assets/model-fa/
           fi
+          if [ ! -f "app/src/main/assets/model-fa/uuid" ]; then
+            cat /proc/sys/kernel/random/uuid | tr -d '\n' > app/src/main/assets/model-fa/uuid
+          fi
+          ls -la app/src/main/assets/model-fa/
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
